@@ -39,12 +39,17 @@ public class DictUtils
      * @param key 参数键
      * @return dictDatas 字典数据列表
      */
+    @SuppressWarnings("unchecked")
     public static List<SysDictData> getDictCache(String key)
     {
-        JSONArray arrayCache = SpringUtils.getBean(RedisCache.class).getCacheObject(getCacheKey(key));
-        if (StringUtils.isNotNull(arrayCache))
+        Object cache = SpringUtils.getBean(RedisCache.class).getCacheObject(getCacheKey(key));
+        if (cache instanceof JSONArray)
         {
-            return arrayCache.toList(SysDictData.class);
+            return ((JSONArray) cache).toList(SysDictData.class);
+        }
+        if (cache instanceof List)
+        {
+            return (List<SysDictData>) cache;
         }
         return null;
     }

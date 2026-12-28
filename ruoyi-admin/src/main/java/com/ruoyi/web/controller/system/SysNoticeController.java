@@ -56,7 +56,11 @@ public class SysNoticeController extends BaseController
     @GetMapping(value = "/{noticeId}")
     public AjaxResult getInfo(@PathVariable Long noticeId)
     {
-        return success(noticeService.selectNoticeById(noticeId));
+        SysNotice notice = noticeService.selectNoticeById(noticeId);
+        AjaxResult ajax = success(notice);
+        // 统计公告正文字符长度供前端摘要展示
+        ajax.put("contentLength", notice.getNoticeContent().length());
+        return ajax;
     }
 
     /**

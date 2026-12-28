@@ -45,3 +45,8 @@ nbdist/
 !*/build/*.java
 !*/build/*.html
 !*/build/*.xml
+
+# Local H2 demo data & uploads
+data/
+uploadPath/
+

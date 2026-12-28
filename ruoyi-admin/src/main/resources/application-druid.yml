@@ -1,27 +1,28 @@
-# 数据源配置
+# 数据源配置（零 MySQL 本地演示模式：嵌入式 H2 MODE=MySQL）
 spring:
     datasource:
         type: com.alibaba.druid.pool.DruidDataSource
-        driverClassName: com.mysql.cj.jdbc.Driver
+        driverClassName: org.h2.Driver
         druid:
             # 主库数据源
             master:
-                url: jdbc:mysql://localhost:3306/ry-vue?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=true&serverTimezone=GMT%2B8
-                username: root
-                password: password
+                driverClassName: org.h2.Driver
+                url: jdbc:h2:file:./data/ry-demo;MODE=MySQL;DATABASE_TO_LOWER=TRUE;AUTO_SERVER=TRUE
+                username: sa
+                password: ""
             # 从库数据源
             slave:
                 # 从数据源开关/默认关闭
                 enabled: false
-                url: 
-                username: 
-                password: 
+                url:
+                username:
+                password:
             # 初始连接数
-            initialSize: 5
+            initialSize: 2
             # 最小连接池数量
-            minIdle: 10
+            minIdle: 2
             # 最大连接池数量
-            maxActive: 20
+            maxActive: 10
             # 配置获取连接等待超时的时间
             maxWait: 60000
             # 配置连接超时时间
@@ -35,11 +36,11 @@ spring:
             # 配置一个连接在池中最大生存的时间，单位是毫秒
             maxEvictableIdleTimeMillis: 900000
             # 配置检测连接是否有效
-            validationQuery: SELECT 1 FROM DUAL
+            validationQuery: SELECT 1
             testWhileIdle: true
             testOnBorrow: false
             testOnReturn: false
-            webStatFilter: 
+            webStatFilter:
                 enabled: true
             statViewServlet:
                 enabled: true
@@ -57,5 +58,4 @@ spring:
                     slow-sql-millis: 1000
                     merge-sql: true
                 wall:
-                    config:
-                        multi-statement-allow: true
+                    enabled: false

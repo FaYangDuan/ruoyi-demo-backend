@@ -53,6 +53,10 @@ public class DruidConfig
     @Primary
     public DynamicDataSource dataSource(DataSource masterDataSource)
     {
+        if (masterDataSource instanceof DruidDataSource)
+        {
+            H2DatabaseInitializer.initializeIfH2((DruidDataSource) masterDataSource);
+        }
         Map<Object, Object> targetDataSources = new HashMap<>();
         targetDataSources.put(DataSourceType.MASTER.name(), masterDataSource);
         setDataSource(targetDataSources, DataSourceType.SLAVE.name(), "slaveDataSource");
